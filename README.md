@@ -12,7 +12,7 @@ Skills that teach AI coding agents how to do specific jobs well. They use the op
 
 ```bash
 claude plugin marketplace add appility/agent-skills
-claude plugin install progressive-enhancement@saoir-skills
+claude plugin install progressive-enhancement@appility
 ```
 
 ### GitHub Copilot
