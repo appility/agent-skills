@@ -1,0 +1,1 @@
+Build a React Router v7 route with a Country select and a City select, where the city list depends on the country. Just show me the code and a short explanation. Don't create any files.

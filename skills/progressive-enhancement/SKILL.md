@@ -50,6 +50,7 @@ Then hold to these rules:
 - **Don't hide content behind JS.** Accordion panels, inactive tabs, modal content and "read more" text are in the HTML and reachable without JS.
 - **Feature-detect, don't browser-sniff.** `'clipboard' in navigator`, `CSS.supports(...)`, `@supports`, `typeof HTMLDialogElement`.
 - **When JS replaces a page load, it inherits the page load's jobs.** A full load gives a screen reader announcement, a focus reset, a history entry and scroll restoration. For each one you remove, decide deliberately: where focus goes (or that it stays), what gets announced (a `role="status"` live region), whether the URL changes (`pushState` for new views, `replaceState` for refinements), and where scroll ends up.
+- **Make every announcement different.** A live region speaks only when its text changes, so "2 cities available" for Japan and then France is silent: the text is identical, and React skips the update entirely. Name what the user chose: "2 cities in Japan", "2 cities in France". Render the region empty in the server HTML (a full page load is announced anyway), keep it mounted from the first render, and only set its text after an in-place update. Use one status region per update, not several.
 
 ## Patterns and recipes
 
@@ -92,6 +93,8 @@ Flag:
 - Spinners or skeletons in server HTML that only JS removes
 - GET links that change data (prefetchers and crawlers will follow them)
 
+When you suggest a fix, give both layers, not just the baseline. Replacing a change handler with a form and a submit button fixes the no-JavaScript case but makes every user press the button, which is worse than before for most people. Show the enhancement too: once JavaScript is running, update on change without a page load and hide the button. For filters and sort on a results page that means updating the URL in place (React Router `submit(form, { replace: true, preventScrollReset: true })`, Next.js `router.replace(url, { scroll: false })`, or `history.replaceState` plus a background fetch). For one field inside a larger form, fetch in the background and leave the URL alone. Announce the result in a `role="status"` region.
+
 Checklist (paste into the PR):
 
 - [ ] With JavaScript disabled, every task on the page can be completed
@@ -102,6 +105,7 @@ Checklist (paste into the PR):
 - [ ] Fallback UI is removed only once the enhancement is wired up
 - [ ] No content is hidden in a way only JS can undo
 - [ ] Where JS replaces a page load: focus, announcement, URL and scroll are handled
+- [ ] In-place updates are announced in a `role="status"` region whose text names the chosen value, so it changes every time
 - [ ] Browser APIs and newer CSS are feature-detected with a working fallback
 - [ ] The server validates everything; client validation is a convenience
 

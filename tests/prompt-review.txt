@@ -1,0 +1,14 @@
+Review this React Router component before I merge it. Don't create any files.
+
+export function Filters() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <select onChange={(e) => navigate(`?country=${e.target.value}`)}>
+        <option>Ireland</option>
+        <option>Japan</option>
+      </select>
+      <div onClick={() => navigate("/saved")}>Saved jobs</div>
+    </div>
+  );
+}

@@ -9,7 +9,7 @@
       "name": "progressive-enhancement",
       "source": "./skills/progressive-enhancement",
       "description": "Progressive enhancement for web UI: server HTML that works alone, CSS and JS layered on top, with patterns, framework recipes and a review checklist",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "author": {
         "name": "Appility"
       },
