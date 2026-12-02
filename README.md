@@ -4,14 +4,14 @@ Skills that teach AI coding agents how to do specific jobs well. They use the op
 
 | Skill | What it does |
 | --- | --- |
-| [progressive-enhancement](skills/progressive-enhancement/SKILL.md) | Builds and reviews web UI so it works from the server HTML alone and JavaScript only makes it better. Read the article: [Progressive enhancement](docs/progressive-enhancement.md) |
+| [progressive-enhancement](skills/progressive-enhancement/SKILL.md) | Builds and reviews web UI so it works from the server HTML alone and JavaScript only makes it better. Read the article: [Progressive enhancement](docs/progressive-enhancement.md). Try the demo: [examples/progressive-enhancement](examples/progressive-enhancement) |
 
 ## Install
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add <your-github-user>/agent-skills
+claude plugin marketplace add appility/agent-skills
 claude plugin install progressive-enhancement@saoir-skills
 ```
 
@@ -20,7 +20,7 @@ claude plugin install progressive-enhancement@saoir-skills
 With the GitHub CLI:
 
 ```bash
-gh skill install <your-github-user>/agent-skills
+gh skill install appility/agent-skills
 ```
 
 Or copy the skill folder yourself:
@@ -67,6 +67,8 @@ skills/
       vanilla.md        framework-free recipes
 docs/
   progressive-enhancement.md         the article, with its diagram
+examples/
+  progressive-enhancement/           runnable demo app (React Router)
 ```
 
 ## Adding a skill
