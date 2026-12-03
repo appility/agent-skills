@@ -1,5 +1,3 @@
-**I wouldn't merge this yet.** The navigation links and the dropdown's state both need fixes.
-
 ## Should fix
 
 1. **"Saved jobs" is a clickable `div`.** Keyboard users can't focus or activate it, and screen readers don't announce it as a link. It also loses open-in-new-tab and copy-link. Use `<Link to="/saved">`.

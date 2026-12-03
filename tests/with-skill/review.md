@@ -1,5 +1,3 @@
-**Don't merge yet.** I'm assuming this is a public job search page, server-rendered with React Router v7 in framework mode.
-
 ## Blocking
 
 1. **`<div onClick>` for "Saved jobs".** It can't be focused or activated by keyboard and isn't announced as a link. It also lacks open-in-new-tab. Use `<Link>`.

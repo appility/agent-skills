@@ -27,6 +27,25 @@ Full answers are in [with-skill/](with-skill/) and [without-skill/](without-skil
 | Screen readers told the city list changed | **No** | Yes: "3 cities in Ireland", which changes even between countries with the same number of cities |
 | Server rejects a city from the wrong country | Yes | Yes |
 
+## Running the generated build code
+
+Both build answers were dropped into a real React Router app, type-checked and tested in a browser with the same ten checks.
+
+| Check | Without the skill | With the skill |
+| --- | --- | --- |
+| No JS: a button loads the cities | Pass | Pass |
+| JS: cities update as soon as the country changes | Pass | Pass |
+| JS: no full page reload | Pass | Pass |
+| JS: focus stays on Country | Pass | Pass |
+| JS: old city cleared when the country changes | Pass | Pass |
+| JS: arrow keys never reload the page | Pass | Pass |
+| JS: Back button not flooded with entries | Pass | Pass |
+| JS: screen readers are told what changed | **Fail** (no status message) | Pass ("3 cities in Japan") |
+| JS: message changes between countries with the same count | **Fail** | Pass ("3 cities in France") |
+| **Total** | **8 / 10** | **10 / 10** |
+
+Both versions work. The difference is accessibility: without the skill, a screen reader user has no idea the city list changed.
+
 ## Summary
 
 Without the skill, Claude writes reasonable React but assumes JavaScript is always there. In the review it missed the keyboard problem and the no-JavaScript problem, and its suggested fix kept both.
